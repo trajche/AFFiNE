@@ -13,6 +13,8 @@ RUN rm -rf /app/static
 COPY ./packages/backend/server/dist/main.js ./packages/backend/server/dist/main.js.map /app/dist/
 COPY ./packages/frontend/apps/web/dist /app/static
 COPY ./packages/frontend/admin/dist /app/static/admin
+# The server reads this file on start, even though the mobile app is not used.
+COPY ./packages/frontend/apps/web/dist/assets-manifest.json /app/static/mobile/
 
 # Stop the build if code that sends usage data gets back in.
 RUN ! grep -rlE --include='*.js' 'api/telemetry/collect|ingest[.a-z]*[.]sentry[.]io|affine[.]run/static' /app/static
