@@ -5,8 +5,14 @@
 ARG AFFINE_VERSION
 FROM ghcr.io/toeverything/affine:${AFFINE_VERSION}
 
-RUN find /app/static -mindepth 1 -maxdepth 1 ! -name mobile -exec rm -rf {} +
+# Nothing of the official web files may stay. The server looks in static/mobile
+# first, so its worker would replace ours and send usage data. The mobile app
+# itself is only served on canary.
+RUN rm -rf /app/static
 
 COPY ./packages/backend/server/dist/main.js ./packages/backend/server/dist/main.js.map /app/dist/
 COPY ./packages/frontend/apps/web/dist /app/static
 COPY ./packages/frontend/admin/dist /app/static/admin
+
+# Stop the build if code that sends usage data gets back in.
+RUN ! grep -rlE --include='*.js' 'api/telemetry/collect|ingest[.a-z]*[.]sentry[.]io|affine[.]run/static' /app/static
