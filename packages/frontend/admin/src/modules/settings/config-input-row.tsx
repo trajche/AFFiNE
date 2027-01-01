@@ -12,6 +12,7 @@ import { cn } from '@affine/admin/utils';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 
 import { Textarea } from '../../components/ui/textarea';
+import { ImageInput } from './image-input';
 
 export type ConfigInputProps = {
   field: string;
@@ -26,7 +27,7 @@ export type ConfigInputProps = {
   onClear?: () => void;
 } & (
   | {
-      type: 'String' | 'Number' | 'Boolean' | 'JSON';
+      type: 'String' | 'Number' | 'Boolean' | 'JSON' | 'Image';
     }
   | {
       type: 'Enum';
@@ -45,6 +46,7 @@ const Inputs: Record<
     secret?: boolean;
   }>
 > = {
+  Image: ImageInput,
   Boolean: function SwitchInput({ defaultValue, onChange }) {
     const handleSwitchChange = (checked: boolean) => {
       onChange(checked);

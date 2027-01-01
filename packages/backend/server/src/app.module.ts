@@ -31,6 +31,7 @@ import {
   BackendRuntimeModule,
   BackendRuntimeWorkerModule,
 } from './core/backend-runtime';
+import { BrandingModule } from './core/branding';
 import { CommentModule } from './core/comment';
 import { ServerConfigModule, ServerConfigResolverModule } from './core/config';
 import { DocStorageModule } from './core/doc';
@@ -187,7 +188,7 @@ export function buildAppModule(env: Env) {
     .useIf(() => !workerOnly, UserModule, AuthModule, PermissionModule)
 
     // business modules
-    .use(ServerConfigModule, QuotaModule, DocStorageModule)
+    .use(ServerConfigModule, BrandingModule, QuotaModule, DocStorageModule)
     .useIf(() => env.isWorker, StorageWorkerModule)
     .useIf(() => !workerOnly, FeatureModule, NotificationModule, MailModule)
     // renderer server and front server

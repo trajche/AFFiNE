@@ -10,6 +10,7 @@ import { Section } from '@react-email/section';
 import { Text as EmailText } from '@react-email/text';
 import type { PropsWithChildren } from 'react';
 
+import { getMailBrand } from '../brand';
 import { BasicTextStyle } from './common';
 import { Footer } from './footer';
 
@@ -197,6 +198,8 @@ export function Template(props: PropsWithChildren) {
     return content;
   }
 
+  const brand = getMailBrand();
+
   return (
     <Html>
       <Head />
@@ -212,17 +215,30 @@ export function Template(props: PropsWithChildren) {
           }}
         >
           <Section>
-            <Link href="https://affine.pro">
-              <Img
-                src="https://cdn.affine.pro/mail/2023-8-9/affine-logo.png"
-                alt="AFFiNE logo"
-                height="32px"
-              />
-            </Link>
+            {brand ? (
+              <Link
+                href={brand.homeUrl}
+                style={{ ...BasicTextStyle, fontWeight: 600 }}
+              >
+                {brand.logoUrl ? (
+                  <Img src={brand.logoUrl} alt={brand.name} height="48px" />
+                ) : (
+                  brand.name
+                )}
+              </Link>
+            ) : (
+              <Link href="https://affine.pro">
+                <Img
+                  src="https://cdn.affine.pro/mail/2023-8-9/affine-logo.png"
+                  alt="AFFiNE logo"
+                  height="32px"
+                />
+              </Link>
+            )}
           </Section>
           {content}
         </Container>
-        <Footer />
+        {brand ? null : <Footer />}
       </Body>
     </Html>
   );

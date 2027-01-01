@@ -5,7 +5,13 @@ import CONFIG_DESCRIPTORS from '../../config.json';
 import type { ConfigInputProps } from './config-input-row';
 import { AuthSigningKeys } from './operations/auth-signing-keys';
 import { SendTestEmail } from './operations/send-test-email';
-export type ConfigType = 'String' | 'Number' | 'Boolean' | 'JSON' | 'Enum';
+export type ConfigType =
+  | 'String'
+  | 'Number'
+  | 'Boolean'
+  | 'JSON'
+  | 'Enum'
+  | 'Image';
 
 type ConfigDescriptor = {
   desc: string;
@@ -51,6 +57,18 @@ export const KNOWN_CONFIG_GROUPS = [
     module: 'server',
     fields: ['externalUrl', 'name', 'hosts'],
   } as ConfigGroup<'server'>,
+  {
+    name: 'Branding',
+    module: 'branding',
+    fields: [
+      'name',
+      'description',
+      { key: 'logo', type: 'Image' },
+      { key: 'logoDark', type: 'Image' },
+      { key: 'icon', type: 'Image' },
+      'hideVendorLinks',
+    ],
+  } as ConfigGroup<'branding'>,
   {
     name: 'Auth',
     module: 'auth',

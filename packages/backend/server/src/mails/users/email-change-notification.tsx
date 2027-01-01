@@ -1,3 +1,4 @@
+import { brandName } from '../brand';
 import { Content, Name, P, Template, Title } from '../components';
 
 export type ChangeEmailNotificationProps = {
@@ -9,7 +10,7 @@ export default function ChangeEmailNotification(
 ) {
   return (
     <Template>
-      <Title>Verify your current email for AFFiNE</Title>
+      <Title>Verify your current email for {brandName()}</Title>
       <Content>
         <P>
           As per your request, we have changed your email. Please make sure

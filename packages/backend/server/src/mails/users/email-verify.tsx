@@ -1,3 +1,4 @@
+import { brandName } from '../brand';
 import { Bold, Button, Content, P, Template, Title } from '../components';
 
 export type VerifyEmailProps = {
@@ -11,7 +12,7 @@ export default function VerifyEmail(props: VerifyEmailProps) {
       <Content>
         <P>
           You recently requested to verify the email address associated with
-          your AFFiNE account.
+          your {brandName()} account.
           <br />
           To complete this process, please click on the verification link below.
         </P>

@@ -1,3 +1,4 @@
+import { brandName } from '../brand';
 import { Bold, Button, Content, P, Template, Title } from '../components';
 
 export type ChangeEmailProps = {
@@ -7,11 +8,11 @@ export type ChangeEmailProps = {
 export default function ChangeEmail(props: ChangeEmailProps) {
   return (
     <Template>
-      <Title>Verify your current email for AFFiNE</Title>
+      <Title>Verify your current email for {brandName()}</Title>
       <Content>
         <P>
           You recently requested to change the email address associated with
-          your AFFiNE account.
+          your {brandName()} account.
           <br />
           To complete this process, please click on the verification link below.
         </P>

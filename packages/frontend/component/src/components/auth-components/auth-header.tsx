@@ -1,7 +1,12 @@
-import { Logo1Icon } from '@blocksuite/icons/rc';
 import clsx from 'clsx';
 import type { FC } from 'react';
 
+import {
+  BrandLogo,
+  BrandWordmark,
+  getCustomBrandName,
+  hasBrandWordmark,
+} from '../brand-logo';
 import { authHeaderWrapper } from './share.css';
 
 export const AuthHeader: FC<{
@@ -11,11 +16,16 @@ export const AuthHeader: FC<{
 }> = ({ title, subTitle, className }) => {
   return (
     <div className={clsx(authHeaderWrapper, className)}>
+      <BrandWordmark
+        height={48}
+        style={{ display: 'block', marginBottom: 20 }}
+      />
       <p>
-        <Logo1Icon className="logo" />
+        {hasBrandWordmark() ? null : <BrandLogo className="logo" />}
         {title}
       </p>
-      <p>{subTitle}</p>
+      {/* the title already has the brand name */}
+      <p>{subTitle === getCustomBrandName() ? null : subTitle}</p>
     </div>
   );
 };

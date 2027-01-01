@@ -1,6 +1,7 @@
 import { Button } from '@affine/admin/components/ui/button';
 import { Input } from '@affine/admin/components/ui/input';
 import { Label } from '@affine/admin/components/ui/label';
+import { BrandWordmark, hasBrandWordmark } from '@affine/component/brand-logo';
 import { FeatureType, getUserFeaturesQuery } from '@affine/graphql';
 import type { FormEvent } from 'react';
 import { useCallback, useRef } from 'react';
@@ -120,11 +121,15 @@ export function Auth() {
         </div>
       </div>
       <div className="hidden bg-muted lg:flex lg:justify-center">
-        <img
-          src={logo}
-          alt="Image"
-          className="h-1/2 object-cover dark:brightness-[0.2] dark:grayscale relative top-1/4 "
-        />
+        {hasBrandWordmark() ? (
+          <BrandWordmark className="self-center" style={{ width: '60%' }} />
+        ) : (
+          <img
+            src={logo}
+            alt="Image"
+            className="h-1/2 object-cover dark:brightness-[0.2] dark:grayscale relative top-1/4 "
+          />
+        )}
       </div>
     </div>
   );

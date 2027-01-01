@@ -38,6 +38,13 @@ declare type Environment = {
   // runtime configs
   publicPath: string;
   subPath: string;
+
+  // branding of a self-hosted server, empty when not customized
+  brandName: string;
+  brandLogoUrl: string;
+  brandLogoDarkUrl: string;
+  brandIconUrl: string;
+  hideVendorLinks: boolean;
 };
 
   var process: {

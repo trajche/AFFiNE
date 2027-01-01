@@ -25,9 +25,11 @@ const DEFAULT_SHOW_LIST: IslandItemNames[] = [
 const DESKTOP_SHOW_LIST: IslandItemNames[] = [...DEFAULT_SHOW_LIST];
 type IslandItemNames = 'whatNew' | 'contact' | 'shortcuts';
 
-const showList = BUILD_CONFIG.isElectron
-  ? DESKTOP_SHOW_LIST
-  : DEFAULT_SHOW_LIST;
+const showList = environment.hideVendorLinks
+  ? DEFAULT_SHOW_LIST.filter(item => item === 'shortcuts')
+  : BUILD_CONFIG.isElectron
+    ? DESKTOP_SHOW_LIST
+    : DEFAULT_SHOW_LIST;
 
 export const HelpIsland = () => {
   const { globalContextService, urlService } = useServices({

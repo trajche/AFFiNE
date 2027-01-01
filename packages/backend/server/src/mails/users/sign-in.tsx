@@ -1,3 +1,4 @@
+import { brandName } from '../brand';
 import {
   Button,
   Content,
@@ -17,9 +18,9 @@ export type SignInProps = {
 export default function SignIn(props: SignInProps) {
   return (
     <Template>
-      <Title>{`Sign in to ${props.serverName ?? 'AFFiNE'}`}</Title>
+      <Title>{`Sign in to ${props.serverName ?? brandName()}`}</Title>
       <Content>
-        <P>You are signing in to AFFiNE. Here is your code:</P>
+        <P>You are signing in to {brandName()}. Here is your code:</P>
         <OnelineCodeBlock>{props.otp}</OnelineCodeBlock>
         <P>
           Alternatively, you can sign in directly by clicking the magic link

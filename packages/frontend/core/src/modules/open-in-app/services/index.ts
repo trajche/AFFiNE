@@ -60,7 +60,7 @@ export class OpenInAppService extends Service {
           shouldOpenInApp = true;
           break;
         case OpenLinkMode.ALWAYS_ASK:
-          this.showOpenInAppBanner$.next(true);
+          this.showOpenInAppBanner$.next(!environment.hideVendorLinks);
           break;
         default:
           break;

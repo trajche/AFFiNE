@@ -5,6 +5,7 @@ import {
 import { Separator } from '@affine/admin/components/ui/separator';
 import { TooltipProvider } from '@affine/admin/components/ui/tooltip';
 import { cn } from '@affine/admin/utils';
+import { getBrandName } from '@affine/component/brand-logo';
 import { AlignJustifyIcon } from 'lucide-react';
 import type { PropsWithChildren, ReactNode, RefObject } from 'react';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
@@ -206,7 +207,7 @@ export const LeftPanel = ({
           </Button>
         </SheetTrigger>
         <SheetHeader className="hidden">
-          <SheetTitle>AFFiNE</SheetTitle>
+          <SheetTitle>{getBrandName()}</SheetTitle>
           <SheetDescription>
             Admin panel for managing accounts, AI, config, and settings
           </SheetDescription>
@@ -223,7 +224,7 @@ export const LeftPanel = ({
               )}
             >
               <Logo />
-              AFFiNE
+              {getBrandName()}
             </div>
             <Separator />
             <Nav />
@@ -265,7 +266,7 @@ export const LeftPanel = ({
           >
             <Logo />
           </span>
-          {!isCollapsed && 'AFFiNE'}
+          {!isCollapsed && getBrandName()}
         </div>
         <Nav isCollapsed={isCollapsed} />
       </div>

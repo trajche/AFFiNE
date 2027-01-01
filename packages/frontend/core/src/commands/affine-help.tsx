@@ -16,6 +16,9 @@ export function registerAffineHelpCommands({
   workspaceDialogService: WorkspaceDialogService;
 }) {
   const unsubs: Array<() => void> = [];
+  if (environment.hideVendorLinks) {
+    return () => {};
+  }
   unsubs.push(
     registerAffineCommand({
       id: 'affine:help-whats-new',

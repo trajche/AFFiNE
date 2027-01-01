@@ -1,3 +1,4 @@
+import { getBrandName } from '@affine/i18n';
 import { AIStarIconWithAnimation } from '@blocksuite/affine/components/icons';
 import { ShadowlessElement } from '@blocksuite/affine/std';
 import { AiIcon } from '@blocksuite/icons/lit';
@@ -30,7 +31,7 @@ export class AssistantAvatar extends ShadowlessElement {
         ? AIStarIconWithAnimation
         : AffineAvatarIcon
     }
-    AFFiNE AI`;
+    ${getBrandName()} AI`;
   }
 }
 

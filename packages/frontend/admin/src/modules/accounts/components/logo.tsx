@@ -1,4 +1,9 @@
+import { BrandLogo } from '@affine/component/brand-logo';
+
 export const Logo = () => {
+  if (environment.brandIconUrl) {
+    return <BrandLogo width={20} height={20} />;
+  }
   return (
     <svg
       width="20"

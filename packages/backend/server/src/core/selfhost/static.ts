@@ -1,12 +1,14 @@
+import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 
 import { Injectable, OnModuleInit } from '@nestjs/common';
 import { HttpAdapterHost } from '@nestjs/core';
-import type { Application } from 'express';
+import type { Application, Response } from 'express';
 import { static as serveStatic } from 'express';
 import isMobile from 'is-mobile';
 
 import { Config } from '../../base';
+import { BrandingService, sendBrandImage } from '../branding';
 import { SetupMiddleware } from './setup';
 
 @Injectable()
@@ -14,8 +16,20 @@ export class StaticFilesResolver implements OnModuleInit {
   constructor(
     private readonly config: Config,
     private readonly adapterHost: HttpAdapterHost,
-    private readonly check: SetupMiddleware
+    private readonly check: SetupMiddleware,
+    private readonly branding: BrandingService
   ) {}
+
+  private sendHtml(res: Response, path: string) {
+    if (!this.branding.enabled) {
+      res.sendFile(path);
+      return;
+    }
+    res.setHeader('Cache-Control', 'public, max-age=0');
+    res
+      .type('html')
+      .send(this.branding.renderHtml(readFileSync(path, 'utf-8')));
+  }
 
   onModuleInit() {
     // in command line mode
@@ -44,6 +58,37 @@ export class StaticFilesResolver implements OnModuleInit {
     //   the order following routes should be respected,
     //   otherwise the app won't work properly.
 
+    // START REGION: branding
+    // well-known files requested without going through the html
+    app.get(
+      [
+        'favicon.ico',
+        'apple-touch-icon.png',
+        ...[32, 36, 48, 72, 96, 144, 192].map(size => `favicon-${size}.png`),
+      ].map(file => `${basePath}/${file}`),
+      (_req, res, next) => {
+        const icon = this.branding.image('icon');
+        if (!icon) {
+          next();
+          return;
+        }
+        sendBrandImage(res, icon, 'public, max-age=300');
+      }
+    );
+    app.get(basePath + '/manifest.json', (_req, res, next) => {
+      if (!this.branding.enabled) {
+        next();
+        return;
+      }
+      res.setHeader('Cache-Control', 'public, max-age=300');
+      res.json(
+        this.branding.renderManifest(
+          JSON.parse(readFileSync(join(staticPath, 'manifest.json'), 'utf-8'))
+        )
+      );
+    });
+    // END REGION
+
     // START REGION: /admin
     // do not allow '/index.html' url, redirect to '/'
     app.get(basePath + '/admin/index.html', (_req, res) => {
@@ -65,7 +110,8 @@ export class StaticFilesResolver implements OnModuleInit {
       [basePath + '/admin', basePath + '/admin/*path'],
       this.check.use,
       (_req, res) => {
-        res.sendFile(
+        this.sendHtml(
+          res,
           join(
             staticPath,
             'admin',
@@ -114,7 +160,8 @@ export class StaticFilesResolver implements OnModuleInit {
           ua: req.headers['user-agent'] ?? undefined,
         });
 
-      return res.sendFile(
+      this.sendHtml(
+        res,
         join(
           staticPath,
           mobile ? 'mobile' : '',

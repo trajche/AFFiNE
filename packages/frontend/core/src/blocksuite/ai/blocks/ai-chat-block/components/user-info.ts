@@ -1,3 +1,4 @@
+import { getBrandName } from '@affine/i18n';
 import { baseTheme } from '@toeverything/theme';
 import { css, html, LitElement, type TemplateResult, unsafeCSS } from 'lit';
 import { property } from 'lit/decorators.js';
@@ -111,7 +112,7 @@ export function UserInfoTemplate(
         .avatarUrl=${userInfo.avatarUrl}
       ></user-info>`
     : html`<user-info
-        .userName=${'AFFiNE AI'}
+        .userName=${`${getBrandName()} AI`}
         .avatarIcon=${AffineAIIcon}
       ></user-info>`;
 

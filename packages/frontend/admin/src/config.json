@@ -236,6 +236,32 @@
       "env": "AFFINE_SERVER_SUB_PATH"
     }
   },
+  "branding": {
+    "name": {
+      "type": "String",
+      "desc": "Product name shown instead of \"AFFiNE\" in the web app, admin panel, emails and link previews. Leave empty for the default."
+    },
+    "description": {
+      "type": "String",
+      "desc": "Short description used in link previews and the installed web app."
+    },
+    "logo": {
+      "type": "String",
+      "desc": "Logo shown on the sign-in page and in emails. Wide images work too. Use PNG, many email apps do not show SVG."
+    },
+    "logoDark": {
+      "type": "String",
+      "desc": "Logo for the dark theme. Uses the logo when empty."
+    },
+    "icon": {
+      "type": "String",
+      "desc": "Square icon for the browser tab, home screen and small spots in the app. Uses the logo when empty. PNG, 512x512 recommended."
+    },
+    "hideVendorLinks": {
+      "type": "Boolean",
+      "desc": "Hide links to the AFFiNE website, blog, community and app downloads."
+    }
+  },
   "flags": {
     "allowGuestDemoWorkspace": {
       "type": "Boolean",

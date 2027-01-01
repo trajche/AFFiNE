@@ -1520,6 +1520,42 @@
         }
       }
     },
+    "branding": {
+      "type": "object",
+      "description": "Configuration for branding module",
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "Product name shown instead of \"AFFiNE\" in the web app, admin panel, emails and link previews. Leave empty for the default.\n@default \"\"",
+          "default": ""
+        },
+        "description": {
+          "type": "string",
+          "description": "Short description used in link previews and the installed web app.\n@default \"\"",
+          "default": ""
+        },
+        "logo": {
+          "type": "string",
+          "description": "Logo shown on the sign-in page and in emails. Wide images work too. Use PNG, many email apps do not show SVG.\n@default \"\"",
+          "default": ""
+        },
+        "logoDark": {
+          "type": "string",
+          "description": "Logo for the dark theme. Uses the logo when empty.\n@default \"\"",
+          "default": ""
+        },
+        "icon": {
+          "type": "string",
+          "description": "Square icon for the browser tab, home screen and small spots in the app. Uses the logo when empty. PNG, 512x512 recommended.\n@default \"\"",
+          "default": ""
+        },
+        "hideVendorLinks": {
+          "type": "boolean",
+          "description": "Hide links to the AFFiNE website, blog, community and app downloads.\n@default false",
+          "default": false
+        }
+      }
+    },
     "flags": {
       "type": "object",
       "description": "Configuration for flags module",

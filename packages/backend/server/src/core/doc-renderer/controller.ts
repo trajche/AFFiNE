@@ -10,6 +10,7 @@ import { Config, getRequestTrackerId, metrics } from '../../base';
 import { Models } from '../../models';
 import { type DocPreviewExposure, htmlSanitize } from '../../native';
 import { Public } from '../auth';
+import { BrandingService, escapeHtml } from '../branding';
 import { DocReader } from '../doc';
 import { PermissionService } from '../permission';
 
@@ -61,7 +62,8 @@ export class DocRendererController {
     private readonly doc: DocReader,
     private readonly models: Models,
     private readonly config: Config,
-    private readonly permission: PermissionService
+    private readonly permission: PermissionService,
+    private readonly branding: BrandingService
   ) {
     this.webAssets = this.readHtmlAssets(join(env.projectRoot, 'static'));
     this.mobileAssets = this.readHtmlAssets(
@@ -226,6 +228,7 @@ export class DocRendererController {
       publicPath: assets.publicPath,
       subPath: this.config.server.path,
       renderer: 'ssr',
+      ...this.branding.envMeta,
     };
 
     if (env.selfhosted) {
@@ -233,13 +236,20 @@ export class DocRendererController {
     }
 
     const title = opts?.title
-      ? htmlSanitize(`${opts.title} | AFFiNE`)
-      : 'AFFiNE';
-    const summary = opts ? htmlSanitize(opts.summary) : assets.description;
-    const image = opts?.avatar ?? 'https://affine.pro/og.jpeg';
+      ? htmlSanitize(`${opts.title} | ${this.branding.name}`)
+      : escapeHtml(this.branding.name);
+    const summary = opts
+      ? htmlSanitize(opts.summary)
+      : this.branding.customName || this.branding.description
+        ? escapeHtml(this.branding.description)
+        : assets.description;
+    const image =
+      opts?.avatar ??
+      this.branding.imageUrl('icon') ??
+      'https://affine.pro/og.jpeg';
 
     // TODO(@forehalo): parse assets/index.html
-    return `<!DOCTYPE html>
+    return this.branding.renderIconLinks(`<!DOCTYPE html>
 <html>
   <head>
     <meta charset="utf-8" />
@@ -270,13 +280,16 @@ export class DocRendererController {
       content="${title}"
     />
     <meta name="twitter:description" content="${summary}" />
-    <meta name="twitter:site" content="@AffineOfficial" />
+    ${this.branding.customName ? '' : '<meta name="twitter:site" content="@AffineOfficial" />'}
     <meta name="twitter:image" content="${image}" />
     <meta property="og:title" content="${title}" />
     <meta property="og:description" content="${summary}" />
     <meta property="og:image" content="${image}" />
     ${Object.entries(envMeta)
-      .map(([key, val]) => `<meta name="env:${key}" content="${val}" />`)
+      .map(
+        ([key, val]) =>
+          `<meta name="env:${key}" content="${escapeHtml(String(val))}" />`
+      )
       .join('\n')}
     ${assets.css.map(url => `<link rel="stylesheet" href="${url}" crossorigin />`).join('\n')}
   </head>
@@ -285,7 +298,7 @@ export class DocRendererController {
     ${assets.js.map(url => `<script src="${url}" crossorigin></script>`).join('\n')}
   </body>
 </html>
-    `;
+    `);
   }
 
   /**

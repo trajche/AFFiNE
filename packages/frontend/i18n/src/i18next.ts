@@ -3,6 +3,7 @@ import type { BackendModule, i18n } from 'i18next';
 import i18next from 'i18next';
 import { initReactI18next } from 'react-i18next';
 
+import { applyBrandName } from './branding';
 import type { useAFFiNEI18N } from './i18n.gen';
 import type { Language } from './resources';
 import { SUPPORTED_LANGUAGES } from './resources';
@@ -26,14 +27,14 @@ export const getOrCreateI18n = (): i18n => {
             resource()
               .then(data => {
                 logger.info(`Loaded i18n ${lng} resource`);
-                callback(null, data.default);
+                callback(null, applyBrandName(data.default));
               })
               .catch(err => {
                 logger.error(`Failed to load i18n ${lng} resource`, err);
                 callback(null, null);
               });
           } else {
-            callback(null, resource);
+            callback(null, applyBrandName(resource));
           }
         },
       } as BackendModule)
@@ -62,7 +63,9 @@ export const getOrCreateI18n = (): i18n => {
         partialBundledLanguages: true,
         resources: {
           [defaultLng]: {
-            translation: SUPPORTED_LANGUAGES[defaultLng].resource,
+            translation: applyBrandName(
+              SUPPORTED_LANGUAGES[defaultLng].resource
+            ),
           },
         },
         interpolation: {

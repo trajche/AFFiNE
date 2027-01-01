@@ -1,3 +1,4 @@
+import { brandName } from '../brand';
 import { Bold, Button, Content, P, Template, Title } from '../components';
 
 export type ChangePasswordProps = {
@@ -7,7 +8,7 @@ export type ChangePasswordProps = {
 export default function ChangePassword(props: ChangePasswordProps) {
   return (
     <Template>
-      <Title>Modify your AFFiNE password</Title>
+      <Title>Modify your {brandName()} password</Title>
       <Content>
         <P>
           Click the button below to reset your password. The magic link will

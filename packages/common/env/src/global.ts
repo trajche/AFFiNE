@@ -20,6 +20,11 @@ export function setupGlobal() {
     publicPath: '/',
     // subPath is the path to access the affine service
     subPath: '',
+    brandName: '',
+    brandLogoUrl: '',
+    brandLogoDarkUrl: '',
+    brandIconUrl: '',
+    hideVendorLinks: false,
   };
 
   if (globalThis.navigator) {
