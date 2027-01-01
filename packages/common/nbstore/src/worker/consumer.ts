@@ -2,7 +2,6 @@ import { OpConsumer } from '@toeverything/infra/op';
 
 import { type StorageConstructor } from '../impls';
 import { RealtimeManager } from '../realtime';
-import { TelemetryManager } from '../telemetry/manager';
 import type { WorkerManagerOps, WorkerOps } from './ops';
 import { StoreConsumer } from './store';
 
@@ -10,6 +9,15 @@ export type { WorkerManagerOps };
 
 export interface StoreManagerConsumerOptions {
   mergeUpdates?: (updates: Uint8Array[]) => Promise<Uint8Array> | Uint8Array;
+}
+
+// Usage data that older builds queued in this browser but had not sent yet.
+function deleteQueuedTelemetry() {
+  try {
+    globalThis.indexedDB?.deleteDatabase('affine-telemetry');
+  } catch {
+    // IndexedDB is not available
+  }
 }
 
 export class StoreManagerConsumer {
@@ -34,7 +42,6 @@ export class StoreManagerConsumer {
     return result;
   }
 
-  private readonly telemetry = new TelemetryManager();
   private readonly realtimeManagers = new Map<
     string,
     {
@@ -80,7 +87,9 @@ export class StoreManagerConsumer {
   constructor(
     private readonly availableStorageImplementations: StorageConstructor[],
     private readonly options?: StoreManagerConsumerOptions
-  ) {}
+  ) {
+    deleteQueuedTelemetry();
+  }
 
   bindConsumer(consumer: OpConsumer<WorkerManagerOps>) {
     this.registerHandlers(consumer);
@@ -140,11 +149,12 @@ export class StoreManagerConsumer {
         this.storeDisposers.delete(key);
         return dispose();
       },
-      'telemetry.setContext': context => this.telemetry.setContext(context),
-      'telemetry.track': event => this.telemetry.track(event),
-      'telemetry.pageview': event => this.telemetry.pageview(event),
-      'telemetry.flush': () => this.telemetry.flush(),
-      'telemetry.getQueueState': () => this.telemetry.getQueueState(),
+      // this fork never collects or sends usage data
+      'telemetry.setContext': () => {},
+      'telemetry.track': () => ({ queued: false }),
+      'telemetry.pageview': () => ({ queued: false }),
+      'telemetry.flush': () => ({ ok: true, accepted: 0, dropped: 0 }),
+      'telemetry.getQueueState': () => ({ size: 0 }),
       'realtime.configure': context => {
         const key = this.normalizeRealtimeEndpoint(context.endpoint);
         if (!key) {

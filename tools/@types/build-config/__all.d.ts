@@ -23,6 +23,7 @@ declare interface BUILD_CONFIG_TYPE {
 
   appVersion: string;
   editorVersion: string;
+  buildId: string;
   appBuildType: 'stable' | 'beta' | 'internal' | 'canary';
 
   githubUrl: string;
